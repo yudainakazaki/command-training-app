@@ -1,6 +1,5 @@
-# CI pipeline (Phase 0 skeleton).
-# Steps are guarded so this is green on the docs-only scaffold and becomes
-# fully active once workspace packages land in Phase 1+ (see docs/ROADMAP.md).
+# CI pipeline. Installs the pnpm workspace, then lints, typechecks, tests
+# (incl. API e2e), and builds every package via Turborepo.
 name: CI
 
 on:
@@ -20,51 +19,37 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Detect workspace
-        id: detect
-        run: |
-          if [ -f pnpm-lock.yaml ]; then
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "No pnpm-lock.yaml yet (Phase 0 scaffold) - skipping JS pipeline."
-          fi
-
       - name: Setup pnpm
-        if: steps.detect.outputs.ready == 'true'
         uses: pnpm/action-setup@v4
         with:
           version: 9
 
       - name: Setup Node
-        if: steps.detect.outputs.ready == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: pnpm
 
       - name: Install
-        if: steps.detect.outputs.ready == 'true'
         run: pnpm install --frozen-lockfile
 
       - name: Lint
-        if: steps.detect.outputs.ready == 'true'
         run: pnpm lint
 
       - name: Typecheck
-        if: steps.detect.outputs.ready == 'true'
         run: pnpm typecheck
 
       - name: Test
-        if: steps.detect.outputs.ready == 'true'
         run: pnpm test
 
+      - name: Test (API e2e)
+        run: pnpm --filter @app/api test:e2e
+
       - name: Build
-        if: steps.detect.outputs.ready == 'true'
         run: pnpm build
 
   # Phase 4+: verify every problem is solvable by running its reference
-  # solution through the engine. Guarded the same way as the build job.
+  # solution through the engine.
   content:
     name: Verify problem content
     runs-on: ubuntu-latest
