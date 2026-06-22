@@ -1,0 +1,30 @@
+slug: init-a-repo
+module: git
+difficulty: easy
+tags: [basics, init]
+estimatedMinutes: 3
+version: 1
+published: true
+
+setup:
+  env:
+    GIT_AUTHOR_NAME: "Dojo"
+    GIT_AUTHOR_EMAIL: "dojo@example.com"
+    GIT_AUTHOR_DATE: "2020-01-01T00:00:00Z"
+    GIT_COMMITTER_NAME: "Dojo"
+    GIT_COMMITTER_EMAIL: "dojo@example.com"
+    GIT_COMMITTER_DATE: "2020-01-01T00:00:00Z"
+  cwd: /home/dojo/project
+  files:
+    - path: README.md
+      content: "# My Project\n"
+  commands: []
+
+validators:
+  - type: gitRepoExists
+    path: .
+  - type: commandSucceeds
+    run: "git rev-parse --is-inside-work-tree"
+
+feedback:
+  onFail: "Make sure you run `git init` inside the project directory."

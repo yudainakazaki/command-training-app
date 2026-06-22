@@ -1,0 +1,21 @@
+{
+  "name": "command-dojo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "CommandDojo - practice Git commands in an interactive in-browser console (LeetCode for Git). Linux module planned.",
+  "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "format": "prettier --write \"**/*.{ts,tsx,vue,js,json,md,yml,yaml}\"",
+    "problems:verify": "echo \"TODO(Phase 4): run engine over content/problems and assert validators pass\""
+  },
+  "devDependencies": {},
+  "comment": "This is a Phase 0 scaffold. Workspace packages (apps/web, apps/api, packages/*) and their dependencies are added starting in Phase 1 per docs/ROADMAP.md."
+}

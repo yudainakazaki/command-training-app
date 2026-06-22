@@ -1,0 +1,23 @@
+# Local development dependencies. App servers (web/api) run via pnpm dev.
+# Redis is intentionally omitted until Phase 6+ (see docs/ROADMAP.md).
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: command-dojo-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dojo
+      POSTGRES_PASSWORD: dojo
+      POSTGRES_DB: command_dojo
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dojo -d command_dojo"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
