@@ -1,0 +1,19 @@
+{
+  "name": "@app/config",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    "./tsconfig.base.json": "./tsconfig.base.json",
+    "./tailwind-preset": "./tailwind-preset.cjs"
+  },
+  "files": [
+    "tsconfig.base.json",
+    "tailwind-preset.cjs"
+  ],
+  "scripts": {
+    "lint": "echo \"(config) no lint\"",
+    "typecheck": "echo \"(config) no typecheck\"",
+    "test": "echo \"(config) no tests\"",
+    "build": "echo \"(config) nothing to build\""
+  }
+}

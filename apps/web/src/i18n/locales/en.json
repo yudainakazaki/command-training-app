@@ -1,0 +1,51 @@
+{
+  "app": {
+    "name": "CommandDojo",
+    "tagline": "Practice Git commands, level up."
+  },
+  "nav": {
+    "home": "Home",
+    "settings": "Settings"
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "locale": {
+    "label": "Language",
+    "en": "English",
+    "ja": "日本語"
+  },
+  "home": {
+    "title": "Dashboard",
+    "subtitle": "Your Git practice at a glance.",
+    "apiStatus": "API status",
+    "comingSoon": "Coming soon",
+    "problemsPlaceholder": "Problem list, filters and search (Phase 4–6).",
+    "streakPlaceholder": "Streak calendar and solved totals (Phase 6).",
+    "bookmarksPlaceholder": "Bookmarked problems (Phase 6)."
+  },
+  "settings": {
+    "title": "Settings",
+    "preferences": "Preferences",
+    "profile": "Profile",
+    "profilePlaceholder": "Profile editing arrives with accounts (Phase 2)."
+  },
+  "problem": {
+    "title": "Problem",
+    "placeholder": "The 3-pane solving experience is built in Phase 5."
+  },
+  "status": {
+    "ok": "Operational",
+    "degraded": "Degraded",
+    "error": "Error",
+    "loading": "Checking…",
+    "unreachable": "Unreachable"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "back": "Back to dashboard"
+  }
+}
