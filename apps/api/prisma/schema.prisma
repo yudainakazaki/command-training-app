@@ -1,0 +1,25 @@
+// Phase 1: establishes the Prisma + Postgres connection. The full data model
+// (problems, submissions, progress, badges, ...) is added in later phases per
+// docs/SYSTEM_DESIGN.md §6. A minimal User is included so the client generates
+// cleanly; Phase 2 (Auth & Accounts) expands it.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String   @id @default(cuid())
+  email       String   @unique
+  displayName String?
+  locale      String   @default("en")
+  theme       String   @default("system")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("users")
+}
