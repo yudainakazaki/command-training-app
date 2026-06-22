@@ -1,0 +1,26 @@
+# Template problem. Copy this folder to content/problems/git/<NNNN-slug>/ and edit.
+# Full reference: docs/PROBLEM_SCHEMA.md
+slug: REPLACE-with-unique-slug
+module: git
+difficulty: easy # easy | medium | hard
+tags: []
+estimatedMinutes: 5
+version: 1
+published: false
+
+setup:
+  env:
+    GIT_AUTHOR_NAME: "Dojo"
+    GIT_AUTHOR_EMAIL: "dojo@example.com"
+    GIT_AUTHOR_DATE: "2020-01-01T00:00:00Z"
+    GIT_COMMITTER_NAME: "Dojo"
+    GIT_COMMITTER_EMAIL: "dojo@example.com"
+    GIT_COMMITTER_DATE: "2020-01-01T00:00:00Z"
+  cwd: /home/dojo/project
+  files: []
+  commands: []
+
+validators: []
+
+feedback:
+  onFail: "Re-read the task and check each requirement."

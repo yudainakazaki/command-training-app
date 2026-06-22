@@ -1,0 +1,74 @@
+# CI pipeline (Phase 0 skeleton).
+# Steps are guarded so this is green on the docs-only scaffold and becomes
+# fully active once workspace packages land in Phase 1+ (see docs/ROADMAP.md).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Lint, typecheck, test, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Detect workspace
+        id: detect
+        run: |
+          if [ -f pnpm-lock.yaml ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "No pnpm-lock.yaml yet (Phase 0 scaffold) - skipping JS pipeline."
+          fi
+
+      - name: Setup pnpm
+        if: steps.detect.outputs.ready == 'true'
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Setup Node
+        if: steps.detect.outputs.ready == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install
+        if: steps.detect.outputs.ready == 'true'
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        if: steps.detect.outputs.ready == 'true'
+        run: pnpm lint
+
+      - name: Typecheck
+        if: steps.detect.outputs.ready == 'true'
+        run: pnpm typecheck
+
+      - name: Test
+        if: steps.detect.outputs.ready == 'true'
+        run: pnpm test
+
+      - name: Build
+        if: steps.detect.outputs.ready == 'true'
+        run: pnpm build
+
+  # Phase 4+: verify every problem is solvable by running its reference
+  # solution through the engine. Guarded the same way as the build job.
+  content:
+    name: Verify problem content
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify problems (placeholder)
+        run: echo "TODO(Phase 4): pnpm problems:verify"
