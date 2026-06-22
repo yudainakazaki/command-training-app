@@ -1,0 +1,51 @@
+{
+  "app": {
+    "name": "CommandDojo",
+    "tagline": "Git コマンドを練習して、レベルアップ。"
+  },
+  "nav": {
+    "home": "ホーム",
+    "settings": "設定"
+  },
+  "theme": {
+    "label": "テーマ",
+    "light": "ライト",
+    "dark": "ダーク",
+    "system": "システム"
+  },
+  "locale": {
+    "label": "言語",
+    "en": "English",
+    "ja": "日本語"
+  },
+  "home": {
+    "title": "ダッシュボード",
+    "subtitle": "あなたの Git 練習の概要。",
+    "apiStatus": "API ステータス",
+    "comingSoon": "近日公開",
+    "problemsPlaceholder": "問題一覧・フィルタ・検索（フェーズ 4〜6）。",
+    "streakPlaceholder": "ストリークカレンダーと解答数（フェーズ 6）。",
+    "bookmarksPlaceholder": "ブックマークした問題（フェーズ 6）。"
+  },
+  "settings": {
+    "title": "設定",
+    "preferences": "環境設定",
+    "profile": "プロフィール",
+    "profilePlaceholder": "プロフィール編集はアカウント機能（フェーズ 2）で追加されます。"
+  },
+  "problem": {
+    "title": "問題",
+    "placeholder": "3 ペインの解答画面はフェーズ 5 で構築します。"
+  },
+  "status": {
+    "ok": "正常",
+    "degraded": "劣化",
+    "error": "エラー",
+    "loading": "確認中…",
+    "unreachable": "接続不可"
+  },
+  "notFound": {
+    "title": "ページが見つかりません",
+    "back": "ダッシュボードへ戻る"
+  }
+}
